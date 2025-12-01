@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Matches - DKarmic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="chat-page">
+    <nav class="top-nav">
+        <h1 class="logo">✨ DKarmic</h1>
+        <div class="nav-links">
+            <a href="/matches">Discover</a>
+            <a href="/my-matches" class="active">Matches</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="chat-container">
+        <!-- Matches List -->
+        <div class="matches-list">
+            <h2>Your Matches</h2>
+            <div id="matches-list-content"></div>
+        </div>
+        
+        <!-- Chat Window -->
+        <div class="chat-window">
+            <div id="chat-header" class="chat-header" style="display:none;">
+                <div class="chat-user-info">
+                    <h3 id="chat-user-name"></h3>
+                    <p id="chat-user-compatibility"></p>
+                </div>
+            </div>
+            
+            <div id="messages-container" class="messages-container">
+                <p class="select-match-message">Select a match to start chatting</p>
+            </div>
+            
+            <div id="message-input-container" class="message-input-container" style="display:none;">
+                <input type="text" id="message-input" placeholder="Type a message...">
+                <button class="btn-send" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

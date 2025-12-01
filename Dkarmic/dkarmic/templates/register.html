@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - DKarmic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="register-page">
+    <div class="register-container">
+        <h1 class="logo">✨ DKarmic</h1>
+        <h2>Create Your Cosmic Profile</h2>
+        
+        <form id="register-form" class="multi-step-form">
+            <!-- Step 1: Basic Info -->
+            <div class="form-step active" data-step="1">
+                <h3>Basic Information</h3>
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                
+                <select id="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                
+                <input type="number" id="age" placeholder="Age" min="18" max="100" required>
+                
+                <button type="button" class="btn-primary" onclick="nextStep(2)">Next</button>
+            </div>
+            
+            <!-- Step 2: Birth Details -->
+            <div class="form-step" data-step="2">
+                <h3>Birth Details for Nakshatra Calculation</h3>
+                <input type="date" id="dob" placeholder="Date of Birth" required>
+                <input type="time" id="time_of_birth" placeholder="Time of Birth" required>
+                <input type="text" id="place_of_birth" placeholder="Place of Birth (City, Country)" required>
+                
+                <button type="button" class="btn-secondary" onclick="prevStep(1)">Back</button>
+                <button type="button" class="btn-primary" onclick="nextStep(3)">Next</button>
+            </div>
+            
+            <!-- Step 3: Preferences -->
+            <div class="form-step" data-step="3">
+                <h3>Dating Preferences</h3>
+                
+                <select id="looking_for" required>
+                    <option value="">Looking for</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                
+                <div class="age-range">
+                    <input type="number" id="min_age" placeholder="Min Age" min="18" value="18">
+                    <input type="number" id="max_age" placeholder="Max Age" max="100" value="50">
+                </div>
+                
+                <textarea id="bio" placeholder="Tell us about yourself..." rows="4"></textarea>
+                
+                <button type="button" class="btn-secondary" onclick="prevStep(2)">Back</button>
+                <button type="button" class="btn-primary" onclick="submitRegistration()">Create Profile</button>
+            </div>
+        </form>
+        
+        <p class="loading-message" id="loading-message" style="display:none;">
+            🔮 Calculating your Nakshatra...
+        </p>
+        <p class="error-message" id="register-error"></p>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

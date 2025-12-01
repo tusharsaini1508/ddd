@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matches - DKarmic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="matches-page">
+    <nav class="top-nav">
+        <h1 class="logo">✨ DKarmic</h1>
+        <div class="nav-links">
+            <a href="/matches" class="active">Discover</a>
+            <a href="/my-matches">Matches</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="swipe-container">
+        <div id="no-matches" class="no-matches" style="display:none;">
+            <h2>🌟 No More Matches</h2>
+            <p>Check back later for new cosmic connections!</p>
+        </div>
+        
+        <div id="card-stack" class="card-stack"></div>
+        
+        <div class="swipe-buttons">
+            <button class="btn-dislike" onclick="swipeLeft()">
+                <span>✗</span>
+            </button>
+            <button class="btn-super-like" onclick="superLike()">
+                <span>★</span>
+            </button>
+            <button class="btn-like" onclick="swipeRight()">
+                <span>♥</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Match Modal -->
+    <div id="match-modal" class="modal">
+        <div class="modal-content match-celebration">
+            <h2>🎉 It's a Match! 🎉</h2>
+            <p class="match-message">You and <span id="match-name"></span> have cosmic chemistry!</p>
+            <p class="match-compatibility">Compatibility: <span id="match-percentage"></span>%</p>
+            <button class="btn-primary" onclick="closeMatchModal()">Send Message</button>
+            <button class="btn-secondary" onclick="closeMatchModal()">Keep Swiping</button>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

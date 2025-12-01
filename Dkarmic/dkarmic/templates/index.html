@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DKarmic - Find Your Cosmic Match</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing-page">
+    <div class="hero-section">
+        <div class="logo-container">
+            <h1 class="logo">✨ DKarmic</h1>
+            <p class="tagline">Where Stars Align Hearts</p>
+        </div>
+        
+        <div class="hero-content">
+            <h2>Find Your Perfect Match</h2>
+            <p class="hero-text">Based on Vedic Astrology & Nakshatra Compatibility</p>
+            <p class="compatibility-badge">Only matches with 70%+ compatibility shown</p>
+        </div>
+        
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showLogin()">Login</button>
+                <button class="auth-tab" onclick="showRegister()">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button class="btn-primary" onclick="login()">Login</button>
+                <p class="error-message" id="login-error"></p>
+            </div>
+            
+            <!-- Register Link -->
+            <div id="register-link" class="register-link" style="display:none;">
+                <p>Don't have an account? <a href="/register">Register Now</a></p>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">🌟</span>
+                <h3>Nakshatra Matching</h3>
+                <p>Ancient Vedic compatibility</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">💫</span>
+                <h3>70%+ Matches Only</h3>
+                <p>High compatibility guaranteed</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">💖</span>
+                <h3>Cosmic Connections</h3>
+                <p>Find your destined partner</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
